@@ -1,0 +1,57 @@
+[project]
+name = "voices-of-the-sector-voice-engine"
+version = "0.4.0"
+description = "Local Qwen3-TTS Voice Engine for the Voices of the Sector Starsector mod"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "MakeTheFuture" }]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+# Recommended: fast mode (CUDA graphs + live streaming). Installs its own qwen-tts build.
+qwen = [
+    "faster-qwen3-tts>=0.5.0",
+    "transformers==5.15.1",
+    "torch>=2.5.1",
+    "soundfile>=0.12.1",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+]
+# Slower standard mode (do NOT install together with the "qwen" extra).
+qwen-standard = [
+    "qwen-tts>=0.0.5",
+    "transformers==5.15.1",
+    "torch>=2.4.0",
+    "soundfile>=0.12.1",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = [
+    "cache",
+    "console_quiet",
+    "ignore_store",
+    "job_queue",
+    "pronunciations",
+    "radio_fx",
+    "server",
+    "voice_catalog",
+]
+packages = ["backends"]

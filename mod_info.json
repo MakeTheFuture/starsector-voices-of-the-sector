@@ -1,0 +1,12 @@
+{
+  "id": "voices_of_the_sector",
+  "name": "Voices of the Sector",
+  "author": "MakeTheFuture",
+  "version": "0.4.0",
+  "description": "Brings Starsector dialog to life with spoken voices. A narrator reads the story text and every character speaks in their own voice, all generated on your own PC by a local Voice Engine. Includes a floating player with pause, replay, skip, 5-second jumps, speed control from 0.25x to 2.00x and a list of lines to never read aloud, plus an optional Vision Impaired Mode that reads dialog choices aloud.",
+  "gameVersion": "0.98.5a-RC10",
+  "jars": [
+    "jars/VoicesOfTheSector.jar"
+  ],
+  "modPlugin": "com.starsectorvoiceover.VoiceoverModPlugin"
+}

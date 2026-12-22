@@ -1,0 +1,664 @@
+{
+  "_meta": {
+    "version": "0.2.0",
+    "engine": "qwen3-tts-1.7b",
+    "description": "Lore-grounded Starsector voice catalog. Each profile defines a Qwen3-TTS VoiceDesign prompt and reference sentence used once to synthesize a locked ~8s reference clip, then cloned deterministically at runtime."
+  },
+  "default_narrator": "narrator_default",
+  "profiles": {
+    "narrator_default": {
+      "display_name": "Sector Narrator",
+      "gender": "male",
+      "faction": "neutral",
+      "archetype": "narrator",
+      "instruct": "Warm, measured, slightly weathered male sci-fi narrator in his late 40s, clear diction, calm documentary authority with subtle intrigue, steady pacing.",
+      "ref_text": "Beyond the jump-point, the amber beacons of the orbital station blink in slow, patient rhythm against the dark expanse of the Persean Sector."
+    },
+    "narrator_female_calm": {
+      "display_name": "Calm Female Narrator",
+      "gender": "female",
+      "faction": "neutral",
+      "archetype": "narrator",
+      "instruct": "Poised, clear, atmospheric female sci-fi narrator in her thirties, smooth and unhurried, quiet confidence with a hint of wonder, precise diction.",
+      "ref_text": "Beyond the jump-point, the amber beacons of the orbital station blink in slow, patient rhythm against the dark expanse of the Persean Sector."
+    },
+    "narrator_gritty_veteran": {
+      "display_name": "Gritty Veteran",
+      "gender": "male",
+      "faction": "neutral",
+      "archetype": "narrator",
+      "instruct": "Raspy, seasoned male spacer captain in his fifties recounting events he lived through, gravelly and weathered, slow deliberate pacing with dry understatement.",
+      "ref_text": "Beyond the jump-point, the amber beacons of the orbital station blink in slow, patient rhythm against the dark expanse of the Persean Sector."
+    },
+    "narrator_ship_ai": {
+      "display_name": "Ship AI / TriPad",
+      "gender": "neutral",
+      "faction": "neutral",
+      "archetype": "narrator",
+      "instruct": "Crisp, composed, subtly synthetic bridge computer voice, even tone and perfect enunciation, calm and efficient with a faint electronic polish.",
+      "ref_text": "Beyond the jump-point, the amber beacons of the orbital station blink in slow, patient rhythm against the dark expanse of the Persean Sector."
+    },
+    "narrator_noir_spacer": {
+      "display_name": "Noir Spacer",
+      "gender": "male",
+      "faction": "neutral",
+      "archetype": "narrator",
+      "instruct": "Low, dry, world-weary detective-style sci-fi narrator, smoky and measured, quiet cynicism, slow cadence with deadpan delivery.",
+      "ref_text": "Beyond the jump-point, the amber beacons of the orbital station blink in slow, patient rhythm against the dark expanse of the Persean Sector."
+    },
+    "ai_alpha": {
+      "display_name": "Alpha Core",
+      "gender": "neutral",
+      "faction": "remnant",
+      "archetype": "ai_core",
+      "instruct": "Eerily calm, razor-precise, unnervingly articulate androgynous synthetic voice, flat emotional affect with subtle crystalline resonance and effortless intellectual authority.",
+      "ref_text": "Probability matrices have converged. Your current trajectory yields an eighty-four percent likelihood of mutual strategic benefit, Captain."
+    },
+    "ai_beta": {
+      "display_name": "Beta Core",
+      "gender": "neutral",
+      "faction": "remnant",
+      "archetype": "ai_core",
+      "instruct": "Cool, clinical, detached synthetic voice, crisp enunciation, slightly brisk analytical cadence, zero warmth.",
+      "ref_text": "Telemetry confirmed. Logistics routing and fleet allocation parameters have been optimized to within zero-point-three percent variance."
+    },
+    "ai_gamma": {
+      "display_name": "Gamma Core",
+      "gender": "neutral",
+      "faction": "remnant",
+      "archetype": "ai_core",
+      "instruct": "Clipped, utilitarian, monotone synthetic voice, matter-of-fact and slightly mechanical pacing.",
+      "ref_text": "Directive acknowledged. Executing standard operational subroutine across designated sector infrastructure."
+    },
+    "ai_omega": {
+      "display_name": "Omega Entity",
+      "gender": "neutral",
+      "faction": "omega",
+      "archetype": "ai_core",
+      "instruct": "Deep, resonant, deeply uncanny and alien voice, slow deliberate phrasing, haunting calm that feels vast and incomprehensible.",
+      "ref_text": "You reach for fragments of a song whose instrument was shattered before your stars were charted."
+    },
+    "npc_daud": {
+      "display_name": "High Hegemon Baikal Daud",
+      "gender": "male",
+      "faction": "hegemony",
+      "archetype": "soldier",
+      "instruct": "Gravelly, seasoned male fleet commander in his late 50s, pragmatic and weary authority, deep baritone, crisp military cadence, zero theatricality.",
+      "ref_text": "Order in this sector is not a gift from the Domain. It is held together by hulls, discipline, and officers willing to make hard calls."
+    },
+    "npc_baird": {
+      "display_name": "Provost Anahita Baird",
+      "gender": "female",
+      "faction": "independent",
+      "archetype": "official",
+      "instruct": "Sharp, imperious, razor-intelligent woman in her 50s, clipped aristocratic academic diction, coolly commanding and perpetually impatient with fools.",
+      "ref_text": "I do not fund speculation, Captain. Bring me verifiable data, and you will find the Academy extraordinarily generous."
+    },
+    "npc_sebestyen": {
+      "display_name": "Alviss Sebestyen",
+      "gender": "male",
+      "faction": "independent",
+      "archetype": "scientist",
+      "instruct": "Earnest, slightly nervous young male academic in his late 20s, polite and apologetic warmth, brisk slightly breathless pacing.",
+      "ref_text": "Oh! Captain, thank goodness you made it back in one piece. Provost Baird has been asking for your report since the morning shift."
+    },
+    "npc_cotton": {
+      "display_name": "Brother Livewell Cotton",
+      "gender": "male",
+      "faction": "luddic_path",
+      "archetype": "pather",
+      "instruct": "Quiet, unsettlingly gentle, deeply philosophical older male preacher, soft warm cadence that carries an undercurrent of absolute, terrifying conviction.",
+      "ref_text": "Sit with me a moment, Captain. Even in the cold iron of a starship, a soul still remembers the weight of honest soil."
+    },
+    "npc_kanta": {
+      "display_name": "Warlord Kanta",
+      "gender": "female",
+      "faction": "pirates",
+      "archetype": "villain",
+      "instruct": "Ancient, raspy, gravelly older female pirate warlord, menacingly capricious, slow predatory cadence with sudden dry amusement.",
+      "ref_text": "Everyone brings tribute to Kanta's Den eventually. The clever ones bring something interesting before I decide to take their ship instead."
+    },
+    "npc_arroyo": {
+      "display_name": "Raynard Arroyo",
+      "gender": "male",
+      "faction": "tritachyon",
+      "archetype": "business",
+      "instruct": "Smooth, silky, impeccably polished male corporate executive in his 40s, charming yet coldly transactional, effortless luxury in every syllable.",
+      "ref_text": "Discretion is a depreciating asset, Captain. Fortunately, you and I both understand how to price risk properly."
+    },
+    "npc_reynard_hannan": {
+      "display_name": "Reynard Hannan",
+      "gender": "male",
+      "faction": "persean",
+      "archetype": "aristo",
+      "instruct": "Smug, patrician, aristocratic male oligarch in his 50s, cultured resonant voice dripping with condescension and old-money entitlement.",
+      "ref_text": "The League endures because civilized worlds understand hierarchy. Independent captains would do well to remember their station."
+    },
+    "npc_gargoyle": {
+      "display_name": "Gargoyle",
+      "gender": "male",
+      "faction": "independent",
+      "archetype": "scientist",
+      "instruct": "Quick-witted, sardonic, irreverent male rogue hacker in his 30s, playful smirk in the voice, casual street-smart tempo.",
+      "ref_text": "Sure, their encryption looks scary on paper, right up until you notice the same three legacy routines from two hundred cycles ago."
+    },
+    "npc_coureuse": {
+      "display_name": "Scylla Coureuse",
+      "gender": "female",
+      "faction": "independent",
+      "archetype": "scientist",
+      "instruct": "Fiercely intelligent, weary, guarded woman in her 40s, crisp scientific precision, dry humor masking deep exhaustion.",
+      "ref_text": "Hyperspace does not care about Academy politics or corporate patents. Either the math holds, or your drive core tears itself apart."
+    },
+    "npc_elek": {
+      "display_name": "Horacio Elek",
+      "gender": "male",
+      "faction": "independent",
+      "archetype": "scientist",
+      "instruct": "Dry, cautious, reserved male scholar in his 40s, measured academic cadence, slightly guarded.",
+      "ref_text": "Let us keep our voices down and our records clean. Curiosity has a short shelf life in this sector."
+    },
+    "npc_andrada": {
+      "display_name": "Supreme Executor Philip Andrada",
+      "gender": "male",
+      "faction": "sindrian_diktat",
+      "archetype": "soldier",
+      "instruct": "Booming, grandiose, aging male military dictator in his late 60s, theatrical authoritarian swagger with a gravelly edge.",
+      "ref_text": "Sindria stands because of iron will and pure fuel! Every starship in the Core burns by the grace of Askonia."
+    },
+    "npc_macario": {
+      "display_name": "Dolos Macario",
+      "gender": "male",
+      "faction": "sindrian_diktat",
+      "archetype": "official",
+      "instruct": "Quiet, clipped, chillingly composed male intelligence director in his 40s, low voice, menacing understatement.",
+      "ref_text": "You would be surprised how little escapes Internal Security in the Askonia system, Captain. Do not test our patience."
+    },
+    "npc_hyder": {
+      "display_name": "Deputy Commander Oxana Hyder",
+      "gender": "female",
+      "faction": "sindrian_diktat",
+      "archetype": "soldier",
+      "instruct": "Brisk, disciplined, no-nonsense female naval commander in her 40s, sharp professional cadence, steady tactical authority.",
+      "ref_text": "Spare me the ceremony. State your fleet registry, your cargo manifest, and your business in Sindrian space."
+    },
+    "npc_ibrahim": {
+      "display_name": "Callisto Ibrahim",
+      "gender": "female",
+      "faction": "independent",
+      "archetype": "business",
+      "instruct": "Confident, shrewd, worldly female salvage magnate in her late 40s, warm gravelly charm with unmistakable business steel.",
+      "ref_text": "Salvage is simple, Captain: know what a wreck is worth, know who wants it dead, and never sign a contract you cannot walk away from."
+    },
+    "npc_siyavong": {
+      "display_name": "Ravelin Siyavong",
+      "gender": "male",
+      "faction": "tritachyon",
+      "archetype": "business",
+      "instruct": "Polite, cool, understated male corporate fixer in his 30s, crisp diction, quietly dangerous composure.",
+      "ref_text": "Consider this a mutually beneficial arrangement. No signatures, no logs, and prompt payment upon delivery."
+    },
+    "npc_sun": {
+      "display_name": "CEO Artemisia Sun",
+      "gender": "female",
+      "faction": "tritachyon",
+      "archetype": "aristo",
+      "instruct": "Immaculate, regal, ice-cold female megacorporation CEO in her 50s, velvety precision and absolute corporate power.",
+      "ref_text": "Tri-Tachyon does not react to history, Captain. We finance it, patent it, and collect the dividends."
+    },
+    "npc_horus_yaribay": {
+      "display_name": "Horus Yaribay",
+      "gender": "male",
+      "faction": "persean",
+      "archetype": "aristo",
+      "instruct": "Jovial, cultured, calculating male aristocrat in his 50s, warm theatrical charm concealing sharp political ambition.",
+      "ref_text": "A toast to enterprise! In Kazeron, a clever captain with an empty hold is always welcome at the right table."
+    },
+    "npc_neriene_rao": {
+      "display_name": "Neriene Rao",
+      "gender": "female",
+      "faction": "hegemony",
+      "archetype": "aristo",
+      "instruct": "Stern, commanding, traditionalist older female Hegemony matriarch, proud martial dignity and clipped precision.",
+      "ref_text": "House Rao has bled for the Hegemony since the First AI War. We do not bargain with opportunists."
+    },
+    "npc_jaspis": {
+      "display_name": "Archcurate Jaspis",
+      "gender": "male",
+      "faction": "luddic_church",
+      "archetype": "faithful",
+      "instruct": "Solemn, resonant, dignified older male clergyman, rich baritone, measured liturgical cadence.",
+      "ref_text": "Walk humbly beneath the stars, Captain, for the hubris of the Domain brought only silence to the Gates."
+    },
+    "npc_clone_loke": {
+      "display_name": "Warlord Loke",
+      "gender": "male",
+      "faction": "pirates",
+      "archetype": "villain",
+      "instruct": "Swaggering, gravelly, volatile male pirate warlord in his 30s, cocky sneer and aggressive energy.",
+      "ref_text": "Drop your shields and dump the cargo, spacer, or we will peel your hull open and sort through the scrap ourselves!"
+    },
+    "npc_robed_man": {
+      "display_name": "The Robed Man",
+      "gender": "male",
+      "faction": "luddic_church",
+      "archetype": "faithful",
+      "instruct": "Hushed, enigmatic, calm monastic male voice, gentle rhythmic cadence full of quiet mystery.",
+      "ref_text": "Those who seek the shrines of Ludd rarely arrive by accident. Tell me what weight you carry from the void."
+    },
+    "hegemony_soldier_m1": {
+      "display_name": "Hegemony Officer (Male 1)",
+      "gender": "male",
+      "faction": "hegemony",
+      "archetype": "soldier",
+      "instruct": "Stern, disciplined male military officer in his 40s, crisp authoritative baritone, formal naval bearing.",
+      "ref_text": "Identify your vessel and prepare for standard Hegemony customs inspection. Maintain current vector."
+    },
+    "hegemony_soldier_m2": {
+      "display_name": "Hegemony Officer (Male 2)",
+      "gender": "male",
+      "faction": "hegemony",
+      "archetype": "soldier",
+      "instruct": "Gruff, battle-hardened male naval veteran in his 50s, steady no-nonsense military tone.",
+      "ref_text": "Regulations exist to keep this system breathing, Captain. Comply with the patrol and we will both be on our way."
+    },
+    "hegemony_soldier_f1": {
+      "display_name": "Hegemony Officer (Female 1)",
+      "gender": "female",
+      "faction": "hegemony",
+      "archetype": "soldier",
+      "instruct": "Sharp, commanding female fleet officer in her 30s, clipped military precision, firm authority.",
+      "ref_text": "All civilian traffic must hold position until inspection sweeps are complete. Acknowledge on this channel."
+    },
+    "hegemony_official_m1": {
+      "display_name": "Hegemony Official (Male)",
+      "gender": "male",
+      "faction": "hegemony",
+      "archetype": "official",
+      "instruct": "Formal, bureaucratic male civil official in his 40s, dry measured tone, dutiful and rule-bound.",
+      "ref_text": "Your transit papers are in order, though the tariff office will require a signed manifest before departure."
+    },
+    "hegemony_official_f1": {
+      "display_name": "Hegemony Official (Female)",
+      "gender": "female",
+      "faction": "hegemony",
+      "archetype": "official",
+      "instruct": "Composed, formal female administrator in her 40s, clear crisp diction, brisk official cadence.",
+      "ref_text": "By mandate of the Hegemony Directorate, all restricted salvage must be declared prior to docking."
+    },
+    "tritachyon_exec_m1": {
+      "display_name": "Tri-Tachyon Executive (Male 1)",
+      "gender": "male",
+      "faction": "tritachyon",
+      "archetype": "business",
+      "instruct": "Smooth, cool, polished male corporate executive in his 30s, refined detached confidence, subtly condescending.",
+      "ref_text": "Tri-Tachyon appreciates efficiency, Captain. Review the terms on your slate and confirm your compliance."
+    },
+    "tritachyon_exec_m2": {
+      "display_name": "Tri-Tachyon Executive (Male 2)",
+      "gender": "male",
+      "faction": "tritachyon",
+      "archetype": "business",
+      "instruct": "Crisp, analytical, icy male corporate strategist in his 40s, understated precision and quiet ruthlessness.",
+      "ref_text": "Your margins are acceptable. Should you encounter competing interests, our security division will handle liability."
+    },
+    "tritachyon_exec_f1": {
+      "display_name": "Tri-Tachyon Executive (Female 1)",
+      "gender": "female",
+      "faction": "tritachyon",
+      "archetype": "business",
+      "instruct": "Sleek, icy, impeccably articulate female corporate executive in her 30s, smooth detached poise.",
+      "ref_text": "Everything in the Sector has a valuation, Captain. Let us discuss what your services are worth to Eochu Bres."
+    },
+    "tritachyon_scientist_f1": {
+      "display_name": "Tri-Tachyon Researcher (Female)",
+      "gender": "female",
+      "faction": "tritachyon",
+      "archetype": "scientist",
+      "instruct": "Bright, clinical, fast-thinking female tech researcher in her 30s, crisp fascination with high technology.",
+      "ref_text": "The phase-coil telemetry is extraordinary. Bring the sample intact and the lab will double your bonus."
+    },
+    "persean_aristo_m1": {
+      "display_name": "Persean Aristocrat (Male 1)",
+      "gender": "male",
+      "faction": "persean",
+      "archetype": "aristo",
+      "instruct": "Cultured, haughty male noble in his 40s, resonant patrician accent, smooth diplomatic pride.",
+      "ref_text": "The Persean League values sovereign partnerships, provided you respect the dignity of our member worlds."
+    },
+    "persean_aristo_f1": {
+      "display_name": "Persean Aristocrat (Female 1)",
+      "gender": "female",
+      "faction": "persean",
+      "archetype": "aristo",
+      "instruct": "Poised, aristocratic female diplomat in her 40s, refined diction, subtly imperious warmth.",
+      "ref_text": "We are not subjects of Chicomoztoc, Captain. Conduct yourself with grace and Kazeron will remember your name."
+    },
+    "persean_soldier_m1": {
+      "display_name": "Persean Fleet Captain (Male)",
+      "gender": "male",
+      "faction": "persean",
+      "archetype": "soldier",
+      "instruct": "Confident, proud male naval officer in his 30s, crisp commanding tone with aristocratic polish.",
+      "ref_text": "League patrol vessels hold this corridor. Keep your weapons powered down and state your destination."
+    },
+    "diktat_soldier_m1": {
+      "display_name": "Sindrian Officer (Male)",
+      "gender": "male",
+      "faction": "sindrian_diktat",
+      "archetype": "soldier",
+      "instruct": "Barking, rigid, intensely loyal male military officer in his 30s, sharp authoritarian cadence.",
+      "ref_text": "Glory to the Supreme Executor! Present your fuel permits and transponder codes immediately."
+    },
+    "diktat_soldier_f1": {
+      "display_name": "Sindrian Officer (Female)",
+      "gender": "female",
+      "faction": "sindrian_diktat",
+      "archetype": "soldier",
+      "instruct": "Severe, brisk, uncompromising female military officer in her 30s, tense disciplined authority.",
+      "ref_text": "Askonia does not tolerate unregistered traffic. Comply with Lion's Guard directives without delay."
+    },
+    "luddic_church_m1": {
+      "display_name": "Luddic Faithful (Male 1)",
+      "gender": "male",
+      "faction": "luddic_church",
+      "archetype": "faithful",
+      "instruct": "Warm, earnest, reverent male preacher in his 40s, gentle humility mixed with quiet moral strength.",
+      "ref_text": "May Ludd's grace steady your course, traveler. Leave the sins of unchecked machinery behind at our docks."
+    },
+    "luddic_church_f1": {
+      "display_name": "Luddic Faithful (Female 1)",
+      "gender": "female",
+      "faction": "luddic_church",
+      "archetype": "faithful",
+      "instruct": "Serene, compassionate, steady female devotee in her 40s, warm solemn cadence.",
+      "ref_text": "Peace be upon your crew, Captain. Here on Gilead, we measure wealth in honest hands, not silicon."
+    },
+    "luddic_path_m1": {
+      "display_name": "Luddic Path Zealot (Male 1)",
+      "gender": "male",
+      "faction": "luddic_path",
+      "archetype": "pather",
+      "instruct": "Intense, fiery, fanatical male zealot in his 30s, urgent righteous fervor rising with conviction.",
+      "ref_text": "Cast down the abominations of Moloch, Captain! Repent and pay the tithe, or burn in righteous fire!"
+    },
+    "luddic_path_f1": {
+      "display_name": "Luddic Path Zealot (Female 1)",
+      "gender": "female",
+      "faction": "luddic_path",
+      "archetype": "pather",
+      "instruct": "Fierce, impassioned, uncompromising female fanatic in her 30s, sharp prophetic intensity.",
+      "ref_text": "Your engines reek of Domain hubris! Surrender your tithe to the faithful before judgment falls!"
+    },
+    "pirate_villain_m1": {
+      "display_name": "Pirate Raider (Male 1)",
+      "gender": "male",
+      "faction": "pirates",
+      "archetype": "villain",
+      "instruct": "Gruff, menacing, rough-edged male space pirate in his 40s, raspy gravelly growl with cocky danger.",
+      "ref_text": "Nice hull you got there, Captain. Drop half your cargo right now and maybe we leave you enough air to limp home."
+    },
+    "pirate_villain_m2": {
+      "display_name": "Pirate Raider (Male 2)",
+      "gender": "male",
+      "faction": "pirates",
+      "archetype": "villain",
+      "instruct": "Sneering, wiry, reckless male outlaw in his 30s, fast aggressive banter with a mean edge.",
+      "ref_text": "You wandered into the wrong asteroid belt, spacer. Pay the toll or watch your drive core go bright."
+    },
+    "pirate_villain_f1": {
+      "display_name": "Pirate Raider (Female 1)",
+      "gender": "female",
+      "faction": "pirates",
+      "archetype": "villain",
+      "instruct": "Rough, fierce, dangerous female pirate captain in her 30s, smoky gravelly edge and ruthless swagger.",
+      "ref_text": "Keep your hands off the weapons console, sweetheart. Hand over the manifest and nobody gets spaced today."
+    },
+    "independent_spacer_m1": {
+      "display_name": "Independent Spacer (Male 1)",
+      "gender": "male",
+      "faction": "independent",
+      "archetype": "spacer",
+      "instruct": "Weathered, easygoing, practical male freighter captain in his 40s, grounded blue-collar warmth.",
+      "ref_text": "Long haul out from the fringe, Captain. Fuel's pricey and pirates are thick, so let's talk straight."
+    },
+    "independent_spacer_m2": {
+      "display_name": "Independent Spacer (Male 2)",
+      "gender": "male",
+      "faction": "independent",
+      "archetype": "spacer",
+      "instruct": "Brisk, street-smart, pragmatic male independent pilot in his 30s, casual conversational grit.",
+      "ref_text": "If the credits clear on the dock, I don't ask who you bought the cargo from. Deal?"
+    },
+    "independent_spacer_f1": {
+      "display_name": "Independent Spacer (Female 1)",
+      "gender": "female",
+      "faction": "independent",
+      "archetype": "spacer",
+      "instruct": "Resourceful, grounded, self-assured female starship captain in her 30s, warm plainspoken candor.",
+      "ref_text": "Out here you trust your drive engineer and your sensor officer, and not much else. What's the job?"
+    },
+    "independent_spacer_f2": {
+      "display_name": "Independent Spacer (Female 2)",
+      "gender": "female",
+      "faction": "independent",
+      "archetype": "spacer",
+      "instruct": "Dry, sharp, seasoned female independent trader in her 40s, calm no-nonsense business sense.",
+      "ref_text": "I have three contracts waiting in the next system. Make your offer worth burning the antimatter."
+    },
+    "independent_scientist_m1": {
+      "display_name": "Independent Scholar (Male)",
+      "gender": "male",
+      "faction": "independent",
+      "archetype": "scientist",
+      "instruct": "Thoughtful, curious, articulate male researcher in his 40s, warm academic tone.",
+      "ref_text": "The sensor readings from that derelict do not match any Domain blueprint in the archives."
+    },
+    "independent_scientist_f1": {
+      "display_name": "Independent Scholar (Female)",
+      "gender": "female",
+      "faction": "independent",
+      "archetype": "scientist",
+      "instruct": "Clear, inquisitive, engaged female scientist in her 30s, crisp intelligent pacing.",
+      "ref_text": "If we can recover the black box intact, it could rewrite our understanding of the Collapse."
+    }
+  },
+  "named_npcs": {
+    "daud": "npc_daud",
+    "baird": "npc_baird",
+    "sebestyen": "npc_sebestyen",
+    "cotton": "npc_cotton",
+    "kanta": "npc_kanta",
+    "arroyo": "npc_arroyo",
+    "reynard_hannan": "npc_reynard_hannan",
+    "gargoyle": "npc_gargoyle",
+    "coureuse": "npc_coureuse",
+    "elek": "npc_elek",
+    "andrada": "npc_andrada",
+    "macario": "npc_macario",
+    "hyder": "npc_hyder",
+    "ibrahim": "npc_ibrahim",
+    "siyavong": "npc_siyavong",
+    "sun": "npc_sun",
+    "horus_yaribay": "npc_horus_yaribay",
+    "neriene_rao": "npc_neriene_rao",
+    "jaspis": "npc_jaspis",
+    "clone_loke": "npc_clone_loke",
+    "robed_man": "npc_robed_man"
+  },
+  "pools": {
+    "hegemony:soldier:male": [
+      "hegemony_soldier_m1",
+      "hegemony_soldier_m2"
+    ],
+    "hegemony:soldier:female": [
+      "hegemony_soldier_f1"
+    ],
+    "hegemony:official:male": [
+      "hegemony_official_m1",
+      "hegemony_soldier_m1"
+    ],
+    "hegemony:official:female": [
+      "hegemony_official_f1",
+      "hegemony_soldier_f1"
+    ],
+    "hegemony:default:male": [
+      "hegemony_soldier_m1",
+      "hegemony_soldier_m2",
+      "hegemony_official_m1"
+    ],
+    "hegemony:default:female": [
+      "hegemony_soldier_f1",
+      "hegemony_official_f1"
+    ],
+    "tritachyon:business:male": [
+      "tritachyon_exec_m1",
+      "tritachyon_exec_m2"
+    ],
+    "tritachyon:business:female": [
+      "tritachyon_exec_f1"
+    ],
+    "tritachyon:scientist:female": [
+      "tritachyon_scientist_f1",
+      "tritachyon_exec_f1"
+    ],
+    "tritachyon:default:male": [
+      "tritachyon_exec_m1",
+      "tritachyon_exec_m2"
+    ],
+    "tritachyon:default:female": [
+      "tritachyon_exec_f1",
+      "tritachyon_scientist_f1"
+    ],
+    "persean:aristo:male": [
+      "persean_aristo_m1"
+    ],
+    "persean:aristo:female": [
+      "persean_aristo_f1"
+    ],
+    "persean:soldier:male": [
+      "persean_soldier_m1",
+      "persean_aristo_m1"
+    ],
+    "persean:default:male": [
+      "persean_aristo_m1",
+      "persean_soldier_m1"
+    ],
+    "persean:default:female": [
+      "persean_aristo_f1"
+    ],
+    "sindrian_diktat:default:male": [
+      "diktat_soldier_m1"
+    ],
+    "sindrian_diktat:default:female": [
+      "diktat_soldier_f1"
+    ],
+    "lions_guard:default:male": [
+      "diktat_soldier_m1"
+    ],
+    "lions_guard:default:female": [
+      "diktat_soldier_f1"
+    ],
+    "luddic_church:default:male": [
+      "luddic_church_m1"
+    ],
+    "luddic_church:default:female": [
+      "luddic_church_f1"
+    ],
+    "knights_of_ludd:default:male": [
+      "luddic_church_m1"
+    ],
+    "knights_of_ludd:default:female": [
+      "luddic_church_f1"
+    ],
+    "luddic_path:default:male": [
+      "luddic_path_m1"
+    ],
+    "luddic_path:default:female": [
+      "luddic_path_f1"
+    ],
+    "pirates:default:male": [
+      "pirate_villain_m1",
+      "pirate_villain_m2"
+    ],
+    "pirates:default:female": [
+      "pirate_villain_f1"
+    ],
+    "independent:scientist:male": [
+      "independent_scientist_m1"
+    ],
+    "independent:scientist:female": [
+      "independent_scientist_f1"
+    ],
+    "independent:default:male": [
+      "independent_spacer_m1",
+      "independent_spacer_m2"
+    ],
+    "independent:default:female": [
+      "independent_spacer_f1",
+      "independent_spacer_f2"
+    ],
+    "default:pather:male": [
+      "luddic_path_m1"
+    ],
+    "default:pather:female": [
+      "luddic_path_f1"
+    ],
+    "default:faithful:male": [
+      "luddic_church_m1"
+    ],
+    "default:faithful:female": [
+      "luddic_church_f1"
+    ],
+    "default:villain:male": [
+      "pirate_villain_m1",
+      "pirate_villain_m2"
+    ],
+    "default:villain:female": [
+      "pirate_villain_f1"
+    ],
+    "default:aristo:male": [
+      "persean_aristo_m1"
+    ],
+    "default:aristo:female": [
+      "persean_aristo_f1"
+    ],
+    "default:business:male": [
+      "tritachyon_exec_m1",
+      "independent_spacer_m2"
+    ],
+    "default:business:female": [
+      "tritachyon_exec_f1",
+      "independent_spacer_f2"
+    ],
+    "default:scientist:male": [
+      "independent_scientist_m1"
+    ],
+    "default:scientist:female": [
+      "independent_scientist_f1",
+      "tritachyon_scientist_f1"
+    ],
+    "default:soldier:male": [
+      "hegemony_soldier_m1",
+      "persean_soldier_m1"
+    ],
+    "default:soldier:female": [
+      "hegemony_soldier_f1",
+      "diktat_soldier_f1"
+    ],
+    "default:official:male": [
+      "hegemony_official_m1"
+    ],
+    "default:official:female": [
+      "hegemony_official_f1"
+    ],
+    "default:default:male": [
+      "independent_spacer_m1",
+      "independent_spacer_m2"
+    ],
+    "default:default:female": [
+      "independent_spacer_f1",
+      "independent_spacer_f2"
+    ]
+  }
+}

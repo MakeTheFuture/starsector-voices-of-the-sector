@@ -1,0 +1,311 @@
+{
+  "_meta": {
+    "version": "0.1.0",
+    "description": "Phonetic rewrites applied ONLY to text sent to the TTS engine. In-game dialog text and subtitles are never modified. Players and modders can add entries for modded factions and NPCs.",
+    "matching": "whole_word_case_insensitive (case_sensitive: true on an entry matches capitals exactly)",
+    "phonetics": "Replacement spellings never contain hyphens: the voice engine reads a hyphen as a hard pause."
+  },
+  "replacements": [
+    {
+      "from": "Hegemony",
+      "to": "Hejemony",
+      "note": "User-verified soft-g pronunciation"
+    },
+    {
+      "from": "Hegemon",
+      "to": "Hejemon",
+      "note": "User-verified soft-g pronunciation (High Hegemon)"
+    },
+    {
+      "from": "Tri-Tachyon",
+      "to": "Try tachyon",
+      "note": "User-verified Star Trek style tachyon"
+    },
+    {
+      "from": "TriTachyon",
+      "to": "Try tachyon",
+      "note": "Un-hyphenated variant"
+    },
+    {
+      "from": "Tri-Tach",
+      "to": "Try tack",
+      "note": "Colloquial shorthand"
+    },
+    {
+      "from": "Chicomoztoc",
+      "to": "Cheekomoztok",
+      "note": "Hegemony capital world in Aztlan"
+    },
+    {
+      "from": "Sebestyen",
+      "to": "Sehbestyen",
+      "note": "Alviss Sebestyen (Galatia Academy)"
+    },
+    {
+      "from": "Coureuse",
+      "to": "Kooruhz",
+      "note": "Scylla Coureuse"
+    },
+    {
+      "from": "Mairaath",
+      "to": "Myrahth",
+      "note": "Mayasura capital world"
+    },
+    {
+      "from": "Mayasura",
+      "to": "Myahsoorah",
+      "note": "Mayasura system"
+    },
+    {
+      "from": "Mayasuran",
+      "to": "Myahsooran",
+      "note": "Mayasuran demonym"
+    },
+    {
+      "from": "Eochu Bres",
+      "to": "Yohhoo Bress",
+      "note": "Tri-Tachyon capital world in Hybrasil"
+    },
+    {
+      "from": "Hybrasil",
+      "to": "Highbrahzeel",
+      "note": "Tri-Tachyon core system"
+    },
+    {
+      "from": "Culann",
+      "to": "Koolahn",
+      "note": "Tri-Tachyon military base in Hybrasil"
+    },
+    {
+      "from": "Baikal Daud",
+      "to": "Bykahl Dowd",
+      "note": "High Hegemon Baikal Daud"
+    },
+    {
+      "from": "Daud",
+      "to": "Dowd",
+      "note": "High Hegemon surname"
+    },
+    {
+      "from": "Sindria",
+      "to": "Sindreeuh",
+      "note": "Sindrian Diktat capital"
+    },
+    {
+      "from": "Sindrian",
+      "to": "Sindreean",
+      "note": "Sindrian Diktat demonym"
+    },
+    {
+      "from": "Andrada",
+      "to": "Ahndrahdah",
+      "note": "Supreme Executor Philip Andrada"
+    },
+    {
+      "from": "Askonia",
+      "to": "Askohneeuh",
+      "note": "Sindrian Diktat star system"
+    },
+    {
+      "from": "Volturn",
+      "to": "Vohlturn",
+      "note": "Volturn ocean world"
+    },
+    {
+      "from": "Volturnian",
+      "to": "Vohlturneean",
+      "note": "Volturnian Lobster demonym"
+    },
+    {
+      "from": "Aztlan",
+      "to": "Ahztlahn",
+      "note": "Hegemony core system"
+    },
+    {
+      "from": "Galatia",
+      "to": "Gahlayshuh",
+      "note": "Galatia Academy system"
+    },
+    {
+      "from": "Fikenhild",
+      "to": "Fickenhild",
+      "note": "Persean League world"
+    },
+    {
+      "from": "Chalcedon",
+      "to": "Kalsehdon",
+      "note": "Luddic Path stronghold"
+    },
+    {
+      "from": "Qaras",
+      "to": "Kahrahs",
+      "note": "Pirate world in Corvus"
+    },
+    {
+      "from": "Mazalot",
+      "to": "Mazahlot",
+      "note": "Luddic world"
+    },
+    {
+      "from": "Cocytus",
+      "to": "Kohsightus",
+      "note": "Starsector world"
+    },
+    {
+      "from": "Jangala",
+      "to": "Jahngahlah",
+      "note": "Hegemony jungle world in Corvus"
+    },
+    {
+      "from": "Yaribay",
+      "to": "Yahreebay",
+      "note": "Persean League noble house"
+    },
+    {
+      "from": "Siyavong",
+      "to": "Seeyahvong",
+      "note": "Tri-Tachyon fixer"
+    },
+    {
+      "from": "Laicaille",
+      "to": "Laykyle",
+      "note": "Laicaille Habitat / Archon"
+    },
+    {
+      "from": "Luddic",
+      "to": "Luddick",
+      "note": "User-approved pronunciation"
+    },
+    {
+      "from": "Persean",
+      "to": "Persian",
+      "note": "User-approved pronunciation"
+    },
+    {
+      "from": "Kanta",
+      "to": "Kahntah",
+      "note": "Pirate Warlord Kanta"
+    },
+    {
+      "from": "Arroyo",
+      "to": "Ahroyo",
+      "note": "Tri-Tachyon executive Raynard Arroyo"
+    },
+    {
+      "from": "Macario",
+      "to": "Mahkahreeo",
+      "note": "Diktat intelligence chief Dolos Macario"
+    },
+    {
+      "from": "Naraka",
+      "to": "Nahrahkah",
+      "note": "Core system"
+    },
+    {
+      "from": "Magec",
+      "to": "Mahjek",
+      "note": "Core system"
+    },
+    {
+      "from": "Zagan",
+      "to": "Zahgahn",
+      "note": "Core system"
+    },
+    {
+      "from": "COMSEC",
+      "to": "Komsek",
+      "note": "Hegemony Communications Security"
+    },
+    {
+      "from": "Diktat",
+      "to": "Diktatt",
+      "note": "Sindrian Diktat"
+    },
+    {
+      "from": "Ludd",
+      "to": "Lud",
+      "note": "Ludd, the prophet of the Luddic faith"
+    },
+    {
+      "from": "Gens",
+      "to": "Jenz",
+      "note": "Noble houses (soft g)"
+    },
+    {
+      "from": "Rao",
+      "to": "Row",
+      "note": "Story character surname"
+    },
+    {
+      "from": "Menes",
+      "to": "Mehnehs",
+      "note": "Story character"
+    },
+    {
+      "from": "TriPad",
+      "to": "Try pad",
+      "note": "Personal data device"
+    },
+    {
+      "from": "Dolos",
+      "to": "Dohlos",
+      "note": "Dolos Macario"
+    },
+    {
+      "from": "Cydonia",
+      "to": "Sydohneea",
+      "note": "Cydonia system"
+    },
+    {
+      "from": "Demarchon",
+      "to": "Deemarkon",
+      "note": "Persean League title"
+    },
+    {
+      "from": "Glamor-Rotanev",
+      "to": "Glamor Rotanev",
+      "note": "Removes the hyphen pause"
+    },
+    {
+      "from": "MuniSec",
+      "to": "Myoonisek",
+      "note": "Station security"
+    },
+    {
+      "from": "Mk.III",
+      "to": "Mark Three",
+      "note": "Ship hull variant"
+    },
+    {
+      "from": "Mk.II",
+      "to": "Mark Two",
+      "note": "Ship hull variant"
+    },
+    {
+      "from": "Mk.I",
+      "to": "Mark One",
+      "note": "Ship hull variant"
+    },
+    {
+      "from": "Mk. III",
+      "to": "Mark Three",
+      "note": "Ship hull variant with a space"
+    },
+    {
+      "from": "Mk. II",
+      "to": "Mark Two",
+      "note": "Ship hull variant with a space"
+    },
+    {
+      "from": "Mk. I",
+      "to": "Mark One",
+      "note": "Ship hull variant with a space"
+    },
+    {
+      "from": "XIV",
+      "to": "Fourteenth",
+      "note": "Legion XIV battlegroup (capitals only)",
+      "case_sensitive": true
+    }
+  ]
+}

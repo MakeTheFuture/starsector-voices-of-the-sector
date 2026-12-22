@@ -1,0 +1,35 @@
+# Decompiled game classes from UI research: never publish
+analysis/
+
+# Recordings and build output
+videos/raw/
+dist/
+build_stage/
+*.class
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Voice Engine working folders
+sidecar/audio_cache/
+sidecar/logs/
+sidecar/config/ignored_lines.json
+
+# Editors / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+
+# Local build toolchain
+tools/jdk*/
+*.jar
+
+# Logs and demo video working files (final demo videos are attached to the GitHub Release)
+*.log
+videos/verify/
+videos/final/
