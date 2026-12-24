@@ -1,5 +1,9 @@
 # Voices of the Sector (v0.4.1)
 
+![Voices of the Sector banner](assets/banner.png)
+
+<p align="center"><b>Every voice in the Sector, finally heard.</b></p>
+
 Spoken dialog and accessibility for **Starsector 0.98.5a-RC10** by **MakeTheFuture** (MIT License). Settings are easiest with **LunaLib**, which is optional.
 
 Voices of the Sector has two halves, and both matter equally:
@@ -24,26 +28,6 @@ Both videos are also on the [Releases page](https://github.com/MakeTheFuture/sta
 
 ---
 
-## What's new in 0.4.1
-
-- **Internal cleanup.** The mod's code now lives under the `com.makethefuture.voicesofthesector` package name. Nothing changes in the game, and existing saves and ignored lines keep working.
-
----
-
-## What's new in 0.4.0
-
-- **Voice Quality.** Choose **Quality (1.7B)** for the richest voices, or **Fast / Low VRAM (0.6B)** for older graphics cards, in the **Voices** tab of the mod settings.
-- **Ready-made character voices.** The mod can come with ready-made voices for the Narrators and the main faction voices, so those voices are ready the first time they speak.
-- **Ship Radio Effect (optional).** Ship hails and comm transmissions can get a subtle cockpit-radio sound. It is never used for the Narrator, and it turns off automatically in Vision Impaired Mode.
-- **Lower Music While Speaking.** The game music gently drops while a voice is talking and comes back up as soon as it stops.
-- **Quiet for This Dialog.** A new choice at the top of the **Ignore v** list. It silences the voices for the current conversation only, and they come back for the next one.
-- **Tutorial and hint popups are read aloud** in Vision Impaired Mode. If "Don't show this again" is ticked, you also hear "This hint won't be shown again in the future."
-- **Automatic Audio Cache tidy-up.** Saved voice audio is kept under 500 MB. When it grows past that, the clips you have not heard for the longest time are removed.
-- **Pronunciation changes take effect straight away.** If the pronunciation list changes, old saved clips are no longer replayed, so you hear the new pronunciation.
-- **Cleaner first-time setup** for the Voice Engine on NVIDIA graphics cards.
-
----
-
 ## Voiceover
 
 ### 57 voices, made for the Starsector universe
@@ -61,7 +45,7 @@ Each faction voice and each named character was crafted by studying Starsector's
 - **Pick your own Narrator.** Choose any of the 5 Narrator voices in the **Voices** tab of the mod settings. Click one to hear a short sample straight away, even from the main menu.
 - **The Narrator and the characters take turns.** The Narrator reads the story and action text, and quoted speech is spoken by the character who says it, in their own voice.
 - **The same person always sounds the same.** A character keeps their voice across your whole campaign.
-- **Lore pronunciations.** Names such as Hegemony, Tri-Tachyon, Persean and Sebestyen are pronounced properly. The on-screen text never changes. You can add your own to the pronunciation list, `sidecar/config/pronunciations.json`.
+- **Lore pronunciations.** Names such as Hegemony, Tri-Tachyon, Persean and Sebestyen are pronounced properly. The on-screen text never changes. You can add your own to the pronunciation list, `sidecar/config/pronunciations.json`, in the Voice Engine folder.
 
 ### Floating Voice Player
 
@@ -197,18 +181,41 @@ With LunaLib, the mod settings have four tabs:
 
 ---
 
-## Technical details and credits
-
-- [docs/TECHNICAL.md](docs/TECHNICAL.md): for under-the-hood architecture, Audio Cache details and developer notes.
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): credits for the projects this mod uses, including Qwen3-TTS (Apache-2.0), faster-qwen3-tts (MIT), PyTorch and LunaLib (CC-BY-4.0).
-
 ## AI use disclosure
 
 - **Voices and audio:** all speech is made on your own PC by the Qwen3-TTS models (`Qwen3-TTS-12Hz-1.7B` VoiceDesign and Base, and `Qwen3-TTS-12Hz-0.6B` Base). These are standard, openly released models with no additional training data.
 - **Art:** the mod icon and banner art were made with AI image tools.
 - **Code:** parts of the code were written with AI assistance.
 
----
+<details>
+<summary><b>Technical details and credits</b></summary>
+
+- [docs/TECHNICAL.md](docs/TECHNICAL.md): for under-the-hood architecture, Audio Cache details and developer notes.
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): credits for the projects this mod uses, including Qwen3-TTS (Apache-2.0), faster-qwen3-tts (MIT), PyTorch and LunaLib (CC-BY-4.0).
+
+</details>
+
+## Changelog
+
+### 0.4.1
+
+- **Internal cleanup.** The mod's code now lives under the `com.makethefuture.voicesofthesector` package name. Nothing changes in the game, and existing saves and ignored lines keep working.
+
+### 0.4.0
+
+- **Voice Quality.** Choose **Quality (1.7B)** for the richest voices, or **Fast / Low VRAM (0.6B)** for older graphics cards, in the **Voices** tab of the mod settings.
+- **Ready-made character voices.** The mod can come with ready-made voices for the Narrators and the main faction voices, so those voices are ready the first time they speak.
+- **Ship Radio Effect (optional).** Ship hails and comm transmissions can get a subtle cockpit-radio sound. It is never used for the Narrator, and it turns off automatically in Vision Impaired Mode.
+- **Lower Music While Speaking.** The game music gently drops while a voice is talking and comes back up as soon as it stops.
+- **Quiet for This Dialog.** A new choice at the top of the **Ignore v** list. It silences the voices for the current conversation only, and they come back for the next one.
+- **Tutorial and hint popups are read aloud** in Vision Impaired Mode. If "Don't show this again" is ticked, you also hear "This hint won't be shown again in the future."
+- **Automatic Audio Cache tidy-up.** Saved voice audio is kept under 500 MB. When it grows past that, the clips you have not heard for the longest time are removed.
+- **Pronunciation changes take effect straight away.** If the pronunciation list changes, old saved clips are no longer replayed, so you hear the new pronunciation.
+- **Cleaner first-time setup** for the Voice Engine on NVIDIA graphics cards.
+
+## Building from source
+
+Compile `src/` with JDK 17 against Starsector's game jars, then package the compiled classes into `jars/VoicesOfTheSector.jar`. The Voice Engine lives in `sidecar/` and uses pinned Python package versions in `sidecar/constraints.txt`. More developer notes are in [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 ## License
 
