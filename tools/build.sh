@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${1:-0.4.0}"
+VERSION="${1:-0.4.1}"
 GAME_VERSION="0.98.5a-RC10"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 # JDK 17 and the Starsector install can be pointed at with JDK_HOME (or JDK_BIN) and STARSECTOR_DIR.
@@ -71,7 +71,7 @@ echo "      bytecode check: 0 forbidden references"
 echo "[3/5] Compiling and running Java unit test suite..."
 find "$ROOT_DIR/test" -name "*.java" > "$WORK_DIR/test_sources.txt"
 "$JAVAC" --release 17 -cp "$CP:$CLASSES_MAIN" -d "$CLASSES_TEST" @"$WORK_DIR/test_sources.txt"
-(cd "$ROOT_DIR" && "$JAVA" -cp "$CP:$CLASSES_MAIN:$CLASSES_TEST" com.starsectorvoiceover.VoiceoverTestSuite)
+(cd "$ROOT_DIR" && "$JAVA" -cp "$CP:$CLASSES_MAIN:$CLASSES_TEST" com.makethefuture.voicesofthesector.VoiceoverTestSuite)
 
 echo "[4/5] Packaging jars/VoicesOfTheSector.jar..."
 "$JAR" cf "$STAGE_MOD/jars/VoicesOfTheSector.jar" -C "$CLASSES_MAIN" .

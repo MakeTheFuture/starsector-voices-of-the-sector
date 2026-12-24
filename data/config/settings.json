@@ -2,6 +2,6 @@
   "campaignMusicVolumeMult": 0.25,
   "campaignMusicFilterGain": 0.55,
   "plugins": {
-    "voicesOfTheSectorMenuPreview": "com.starsectorvoiceover.MenuPreviewPlugin"
+    "voicesOfTheSectorMenuPreview": "com.makethefuture.voicesofthesector.MenuPreviewPlugin"
   }
 }

@@ -1,6 +1,6 @@
 [project]
 name = "voices-of-the-sector-voice-engine"
-version = "0.4.0"
+version = "0.4.1"
 description = "Local Qwen3-TTS Voice Engine for the Voices of the Sector Starsector mod"
 requires-python = ">=3.11"
 license = "MIT"

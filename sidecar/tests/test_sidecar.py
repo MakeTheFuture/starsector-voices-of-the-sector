@@ -245,7 +245,7 @@ def test_startup_preload_runs_only_when_enabled(tmp_path: Path) -> None:
                 break
             time.sleep(0.02)
         assert c2.get("/health").json()["ready"] is True
-        assert c2.get("/health").json()["version"] == "0.4.0"
+        assert c2.get("/health").json()["version"] == "0.4.1"
 
     # VOICEOVER_PRELOAD=0 disables it
     b3 = PreloadBackend()
@@ -717,9 +717,9 @@ def test_friendly_start_up_messages(tmp_path, capsys):
         assert jargon.lower() not in out.lower()
 
 
-def test_health_reports_version_0_4_0(tmp_path):
+def test_health_reports_version_0_4_1(tmp_path):
     with TestClient(create_app(backend=MockExpressiveBackend(), cache_dir=tmp_path / "c", ignore_path=tmp_path / "i.json")) as c:
-        assert c.get("/health").json()["version"] == "0.4.0"
+        assert c.get("/health").json()["version"] == "0.4.1"
 
 
 def test_default_backend_target_description_is_plain():

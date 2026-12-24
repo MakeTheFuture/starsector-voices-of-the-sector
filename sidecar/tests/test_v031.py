@@ -294,7 +294,7 @@ def test_health_reports_live_engine_status(tmp_path):
     app = create_app(backend=backend, cache_dir=tmp_path / "c", ignore_path=tmp_path / "i.json")
     client = TestClient(app)
     body = client.get("/health").json()
-    assert body["version"] == "0.4.0"
+    assert body["version"] == "0.4.1"
     assert body["busy"] is False and body["queue_depth"] == 0
     assert body["design_in_progress"] is False and body["design_voice_name"] is None
     assert body["last_error"] is None

@@ -1,4 +1,4 @@
-# Voices of the Sector (v0.4.0)
+# Voices of the Sector (v0.4.1)
 
 Spoken dialog and accessibility for **Starsector 0.98.5a-RC10** by **MakeTheFuture** (MIT License). Settings are easiest with **LunaLib**, which is optional.
 
@@ -21,6 +21,12 @@ All the voices are made on your own PC by a **Voice Engine** that runs in its ow
 - [Vision Impaired Mode](https://github.com/MakeTheFuture/starsector-voices-of-the-sector/releases/download/v0.4.0/02_vision_impaired_mode.mp4)
 
 Both videos are also on the [Releases page](https://github.com/MakeTheFuture/starsector-voices-of-the-sector/releases), together with the mod download.
+
+---
+
+## What's new in 0.4.1
+
+- **Internal cleanup.** The mod's code now lives under the `com.makethefuture.voicesofthesector` package name. Nothing changes in the game, and existing saves and ignored lines keep working.
 
 ---
 
@@ -126,7 +132,7 @@ The **Accessibility** tab has a **Choose What Gets Read Aloud** section with its
 
 ## Quick start (Windows)
 
-1. Extract `VoicesOfTheSector-0.4.0-0.98.5a-RC10.zip` into your Starsector `mods` folder, so you end up with `mods\VoicesOfTheSector`.
+1. Extract `VoicesOfTheSector-0.4.1-0.98.5a-RC10.zip` into your Starsector `mods` folder, so you end up with `mods\VoicesOfTheSector`.
 2. Start the Voice Engine by running:
    ```
    mods\VoicesOfTheSector\sidecar\start_voice_engine.bat

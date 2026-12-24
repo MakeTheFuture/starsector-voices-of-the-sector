@@ -1,4 +1,4 @@
-# Voices of the Sector v0.4.0: Technical Notes
+# Voices of the Sector v0.4.1: Technical Notes
 
 This document is for modders and developers who want to know how Voices of the Sector works under the hood. Players only need the [README](../README.md).
 
@@ -118,7 +118,7 @@ If the effect fails or SciPy is missing, the normal line is played. Radio and no
 
 ```bash
 # ScriptClassLoader check, compile (Java 17), bytecode check, Java tests, release zip
-./tools/build.sh 0.4.0
+./tools/build.sh 0.4.1
 
 # Voice Engine tests
 cd sidecar && .venv/bin/pytest -v tests

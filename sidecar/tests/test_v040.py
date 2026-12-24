@@ -353,7 +353,7 @@ def test_editing_pronunciations_refreshes_saved_clips(tmp_path):
 
 def test_release_metadata_and_repo_files():
     pyproject = (SIDECAR_ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'version = "0.4.0"' in pyproject
+    assert 'version = "0.4.1"' in pyproject
     assert 'license = "MIT"' in pyproject
     assert 'authors = [{ name = "MakeTheFuture" }]' in pyproject
     assert "scipy" in pyproject

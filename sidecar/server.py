@@ -51,7 +51,7 @@ from voice_catalog import VoiceCatalog
 
 SIDECAR_DIR = Path(__file__).resolve().parent
 CONFIG_DIR = SIDECAR_DIR / "config"
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 CONSOLE_TAG = "[Voices of the Sector]"
 
 logger = logging.getLogger("starsector_voiceover")
