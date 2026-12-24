@@ -1,6 +1,6 @@
 # Voices of the Sector (v0.4.1)
 
-![Voices of the Sector banner](assets/banner.png)
+![Voices of the Sector banner](https://raw.githubusercontent.com/MakeTheFuture/starsector-voices-of-the-sector/main/assets/banner.png)
 
 <p align="center"><b>Every voice in the Sector, finally heard.</b></p>
 
