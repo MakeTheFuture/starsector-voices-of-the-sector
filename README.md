@@ -62,6 +62,28 @@ A small bar at the top of the dialog gives you:
 
 Hotkeys: `Alt+P` Pause, `Alt+S` Stop, `Alt+Left/Right` -5s/+5s, `Alt+R` Replay, `Alt+N` Skip, `Alt+M` Mute, `Alt+I` Ignore, `Alt+C` Choices (Vision Impaired Mode only).
 
+**Reading the Floating Voice Player**
+
+The top-left of the bar shows who is speaking, and the line underneath is the status line, which tells you what the player is doing. On the right, the timer shows how far into the line you are and how long the line is, for example `0:04 / 0:11`.
+
+- **Speaker name:** names whoever is talking, such as the Narrator or the character on the line. Before anyone has spoken, it reads `Voiceover`.
+- **Status line:**
+  - `Idle`: nothing is being spoken right now.
+  - `Generating...`: the line is being prepared.
+  - `Playing`: the line is being spoken. The status turns green while a voice is talking.
+  - `Playing (Cached)`: the line is being spoken from a saved copy, so it starts straight away.
+  - `Paused`: the line is paused.
+  - `Creating voice for ... (first time only)`: a voice is being made for the first time, for example `Creating voice for Enki Ortega... (first time only)`. This only happens once for that voice.
+  - `Voice Engine is busy...`: the line has been waiting a while because the Voice Engine is still working.
+  - `Voice Engine Offline`, in red: the Voice Engine is not running. The game carries on normally.
+  - `Timed Out`, in red: the line took too long to arrive.
+  - `(+N queued)` after the status, for example `Playing (+2 queued)`, means more lines are waiting their turn to be spoken.
+- **Progress bar:** while a line is being prepared, a small block slides back and forth along the bar at the bottom, so you can see that something is still happening. Once the line starts, the bar fills as the line plays, and you can click it to jump to another spot.
+- **First button:** it reads `Play` when nothing is playing and `Pause` while a line is being spoken. While a line is still being prepared, it reads `Retry`, and clicking it starts preparing that line again. After `Timed Out` or `Voice Engine Offline`, it reads `Play`, and clicking it plays the most recent line again.
+- **Mute and Unmute:** `Mute` silences the voices. While they are muted, the button reads `Unmute`, and clicking it brings the voices back.
+- **Ignore and Unignore:** `Ignore` silences the line on screen, so you never hear that line again. If the line on screen is one you have already ignored, the button reads `Unignore`. Clicking it undoes the ignore in one click and plays the line again.
+- **Undoing ignored lines:** click the small **v** next to **Ignore** to see the list of lines you have ignored, newest first. Each ignored line has an `[x]` button that removes just that line from the list, so you can hear it again. **Clear All** at the bottom of the list removes every ignored line at once.
+
 ### Ship Radio Effect (optional, on by default)
 
 When someone talks to you over a **ship hail or a comm transmission**, their voice gets a subtle cockpit-radio sound, like a message coming over the ship's speakers. Face-to-face conversations, for example in a bar, sound normal, and the Narrator is never affected.
