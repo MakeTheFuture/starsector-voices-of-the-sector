@@ -186,7 +186,7 @@ These are common mid-range cards from each generation, based on the Steam Hardwa
 
 ## Upgrading from an earlier version
 
-> **Important:** If you are upgrading from an earlier version, close the Voice Engine, run `sidecar\reset_voice_engine.bat` and pick **option 1 (clear cached voice clips)** once. This stops old saved clips from being replayed. The lines are simply made again the next time they are needed. Your saves and your ignored lines are not touched.
+> **Important:** If you are upgrading from an earlier version, close the Voice Engine, run `sidecar\reset_voice_engine.bat` and pick **option 1 (clear cached voice clips)** once. This stops old saved clips from being replayed. The lines are simply made again the next time they are needed. If the Voice Engine itself will not start or keeps failing, run the same file and pick **option 2 (Reinstall Voice Engine)** instead. This removes the Voice Engine's setup, and the next time you start it, it sets itself up again from scratch, which takes a few minutes. Your saves and your ignored lines are not touched.
 
 Then replace the old mod folder with the new one and start the Voice Engine again.
 

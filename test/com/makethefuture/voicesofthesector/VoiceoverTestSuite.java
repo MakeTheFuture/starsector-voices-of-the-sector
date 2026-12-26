@@ -515,7 +515,7 @@ public final class VoiceoverTestSuite {
         assertEquals(java.util.Arrays.asList("accessibilityMode", "accessibilityToggleKey", "accessibilityReadHeader", "accessibilityAnnounceDialog", "accessibilityReadOptionsAuto", "accessibilityReadHover", "accessibilityConfirmClick", "accessibilityChoicesButton"), tabs.get("Accessibility"), "Accessibility tab");
         assertEquals(java.util.Arrays.asList("voiceEngineUrl", "debugLogging"), tabs.get("Advanced"), "Advanced tab");
         assertTrue(all.contains("voices_of_the_sector,accessibilityMode,Vision Impaired Mode,Boolean,false,"), "Vision Impaired Mode is off by default");
-        assertTrue(all.contains("Press Save All to hear a short sample of the selected voice."), "Narrator Voice explains the sample");
+        assertTrue(all.contains("Click a voice to hear a short sample right away."), "Narrator Voice explains the sample");
         String cfgJson = String.join("\n", java.nio.file.Files.readAllLines(java.nio.file.Paths.get("data/config/LunaSettingsConfig.json")));
         assertTrue(cfgJson.contains("\"voices_of_the_sector\"") && cfgJson.contains("graphics/icons/voices_of_the_sector_icon.png"), "LunaSettingsConfig.json points at the icon");
         byte[] png = java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("graphics/icons/voices_of_the_sector_icon.png"));
